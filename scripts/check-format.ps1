@@ -6,7 +6,7 @@ $Root = Split-Path -Parent $PSScriptRoot
 Write-Host "`n=== Pet Watcher: Format Check ===" -ForegroundColor Cyan
 
 # Backend
-Write-Host "`n[1/4] Checking Backend..." -ForegroundColor Yellow
+Write-Host "`n[1/5] Checking Backend..." -ForegroundColor Yellow
 Push-Location "$Root/backend"
 try {
     black --check .
@@ -19,7 +19,7 @@ finally {
 }
 
 # AI Worker
-Write-Host "`n[2/4] Checking AI Worker..." -ForegroundColor Yellow
+Write-Host "`n[2/5] Checking AI Worker..." -ForegroundColor Yellow
 Push-Location "$Root/ai-worker"
 try {
     black --check .
@@ -31,8 +31,21 @@ finally {
     Pop-Location
 }
 
+# Ingest
+Write-Host "`n[3/5] Checking Ingest..." -ForegroundColor Yellow
+Push-Location "$Root/ingest"
+try {
+    black --check .
+    if ($LASTEXITCODE -ne 0) {
+        throw "Ingest formatting check failed!"
+    }
+}
+finally {
+    Pop-Location
+}
+
 # Frontend
-Write-Host "`n[3/4] Checking Frontend..." -ForegroundColor Yellow
+Write-Host "`n[4/5] Checking Frontend..." -ForegroundColor Yellow
 Push-Location "$Root/frontend"
 try {
     npx prettier --check .
@@ -45,7 +58,7 @@ finally {
 }
 
 # Firmware
-Write-Host "`n[4/4] Checking Firmware..." -ForegroundColor Yellow
+Write-Host "`n[5/5] Checking Firmware..." -ForegroundColor Yellow
 Push-Location "$Root/firmware"
 try {
     $files = Get-ChildItem -Recurse -File -Include *.cpp,*.hpp,*.h,*.cc,*.c

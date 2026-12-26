@@ -6,7 +6,7 @@ $Root = Split-Path -Parent $PSScriptRoot
 Write-Host "`n=== Pet Watcher: Formatting ===" -ForegroundColor Cyan
 
 # Backend
-Write-Host "`n[1/4] Formatting Backend..." -ForegroundColor Yellow
+Write-Host "`n[1/5] Formatting Backend..." -ForegroundColor Yellow
 Push-Location "$Root/backend"
 try {
     black .
@@ -19,7 +19,7 @@ finally {
 }
 
 # AI Worker
-Write-Host "`n[2/4] Formatting AI Worker..." -ForegroundColor Yellow
+Write-Host "`n[2/5] Formatting AI Worker..." -ForegroundColor Yellow
 Push-Location "$Root/ai-worker"
 try {
     black .
@@ -31,8 +31,21 @@ finally {
     Pop-Location
 }
 
+# Ingest
+Write-Host "`n[3/5] Formatting Ingest..." -ForegroundColor Yellow
+Push-Location "$Root/ingest"
+try {
+    black .
+    if ($LASTEXITCODE -ne 0) {
+        throw "Ingest formatting failed!"
+    }
+}
+finally {
+    Pop-Location
+}
+
 # Frontend
-Write-Host "`n[3/4] Formatting Frontend..." -ForegroundColor Yellow
+Write-Host "`n[4/5] Formatting Frontend..." -ForegroundColor Yellow
 Push-Location "$Root/frontend"
 try {
     npx prettier --write .
@@ -45,7 +58,7 @@ finally {
 }
 
 # Firmware
-Write-Host "`n[4/4] Formatting Firmware..." -ForegroundColor Yellow
+Write-Host "`n[5/5] Formatting Firmware..." -ForegroundColor Yellow
 Push-Location "$Root/firmware"
 try {
     clang-format -i (Get-ChildItem -Recurse -File -Include *.cpp,*.hpp,*.h,*.cc,*.c | Select-Object -ExpandProperty FullName)

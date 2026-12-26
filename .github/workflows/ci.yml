@@ -105,6 +105,36 @@ jobs:
       - name: Run tests
         run: pytest
 
+  ingest:
+    name: Ingest
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ingest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-dev.txt
+
+      - name: Run Ruff
+        run: ruff check .
+
+      - name: Check formatting
+        run: black --check .
+
+      - name: Run tests
+        run: pytest
+
   firmware-native:
     name: Firmware Native Tests
     runs-on: ubuntu-latest

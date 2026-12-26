@@ -69,7 +69,7 @@ Update when it changes. Always say which level a claim has: built, host-tested, 
 
 | Component | Run in | Commands |
 |---|---|---|
-| backend, ai-worker | component directory, its own `.venv` | `pytest`, `ruff check .`, `black --check .` |
+| backend, ai-worker, ingest | component directory, its own `.venv` | `pytest`, `ruff check .`, `black --check .` |
 | frontend | `frontend` | `npm test`, `npm run typecheck`, `npm run build`, `npm run format:check` |
 | firmware | root | `pio test -d firmware -e native`, `pio run -d firmware -e esp32-s3` |
 

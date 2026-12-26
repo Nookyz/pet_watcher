@@ -37,6 +37,8 @@ Update when it changes. Always say which level a claim has: built, host-tested, 
   Docker with PostgreSQL.
 - Cat detection (`cat` events, RF-DETR Nano): run in Docker with videos of cats played by the simulator, one of them of
   the owner's cat. Never tried on a home camera.
+- USB webcam instead of the ESP32 (`ingest/tools/webcam.py` on the host): video and `motion` events run through the
+  Docker stack at 30 FPS. No `cat` event from it yet.
 - Missing: recognizing which cat it is, users, WebSocket updates, device
   registration/command channel, firmware camera driver and networking.
 - Planned, in this order, only after the system was checked with a real camera:

@@ -68,6 +68,7 @@ services:
     environment:
       BACKEND_URL: http://backend:8000
       INTERNAL_TOKEN: ${INTERNAL_TOKEN:?set INTERNAL_TOKEN in .env}
+      OUTPUT_FPS: ${OUTPUT_FPS:-30}
     ports:
       - "127.0.0.1:8765:8765" # For a real board, publish on the LAN address instead
     depends_on:

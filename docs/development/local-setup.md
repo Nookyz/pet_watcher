@@ -40,6 +40,40 @@ docker compose --profile sim up -d camera-sim
 
 Open http://localhost:8889/sim-01. The token is shown once; to get a new one, delete the camera and register it again.
 
+### Use a USB webcam
+
+`ingest/tools/webcam.py` sends a webcam instead of the simulator. It runs on Windows, because containers do not see USB
+cameras. Register a camera as above with `{"id":"webcam-01","name":"Webcam"}`, then from the repository root:
+
+```powershell
+python -m venv ingest\.venv
+ingest\.venv\Scripts\python -m pip install -r ingest\requirements-webcam.txt
+ingest\.venv\Scripts\python ingest\tools\webcam.py
+```
+
+Paste the camera token when asked, or set `CAMERA_TOKEN`. Stop with Ctrl+C. `--help` lists the options (webcam number,
+size, FPS, exposure). Close other programs that use the webcam first.
+
+Automatic exposure slows a webcam down in poor light, so the script fixes it: `--exposure -5` (1/32 s) and `--gain 128`
+by default. Commands for different times of day (starting points, adjust them to the room):
+
+```powershell
+# Bright day, the picture is too light
+ingest\.venv\Scripts\python ingest\tools\webcam.py --exposure -6 --gain 64
+
+# Normal light: the defaults, 30 FPS
+ingest\.venv\Scripts\python ingest\tools\webcam.py
+
+# Evening, lamps on: brighter, more noise
+ingest\.venv\Scripts\python ingest\tools\webcam.py --gain 200 --gamma 1.5
+
+# Night, weak light: the webcam chooses the settings, the frame rate drops to about 15 FPS
+ingest\.venv\Scripts\python ingest\tools\webcam.py --exposure auto --gain auto
+```
+
+Noise can cause false motion events: if there are many, lower the gain or add light. In complete darkness an ordinary
+webcam sees nothing. For a webcam that does not accept these settings use `--exposure auto --gain auto`.
+
 ## 4. Backend tests
 
 ```powershell
